@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adhiparasakthi Engineering College - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff, #ffe5e5);
+        }
+
+        .login-box {
+            width: 400px;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        /* College Logo */
+        .logo {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        /* College Name */
+        h1 {
+            color: #b30000;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* Input Fields */
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #b30000;
+        }
+
+        /* Remember + Forgot Password */
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+
+        .options a {
+            color: #b30000;
+            text-decoration: none;
+        }
+
+        /* Login Button */
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #b30000;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #800000;
+        }
+
+        /* Register */
+        .register {
+            margin-top: 20px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .register a {
+            color: #b30000;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #999;
+            font-size: 11px;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <!-- College Logo -->
+        <img src="college_logo.png"
+             alt="Adhiparasakthi Engineering College Logo"
+             class="logo">
+
+        <h1>Adhiparasakthi Engineering College</h1>
+
+        <p class="subtitle">
+            Student Login Portal
+        </p>
+
+        <form id="loginForm">
+
+            <!-- User Type -->
+            <div class="input-group">
+                <label>Login As</label>
+
+                <select id="userType" required>
+                    <option value="">Select User Type</option>
+                    <option value="student">Student</option>
+                    <option value="faculty">Faculty</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </div>
+
+            <!-- Username -->
+            <div class="input-group">
+                <label>Register Number / Username</label>
+
+                <input type="text"
+                       id="username"
+                       placeholder="Enter Register Number"
+                       required>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <label>Password</label>
+
+                <input type="password"
+                       id="password"
+                       placeholder="Enter Password"
+                       required>
+            </div>
+
+            <!-- Options -->
+            <div class="options">
+
+                <label>
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#" onclick="forgotPassword()">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <!-- Login -->
+            <button type="submit" class="login-btn">
+                LOGIN
+            </button>
+
+            <div id="message"></div>
+
+        </form>
+
+        <div class="register">
+            New user?
+            <a href="#">Create Account</a>
+        </div>
+
+        <div class="footer">
+            © 2026 Adhiparasakthi Engineering College
+        </div>
+
+    </div>
+
+
+    <script>
+
+        document.getElementById("loginForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let userType =
+                document.getElementById("userType").value;
+
+            let username =
+                document.getElementById("username").value;
+
+            let password =
+                document.getElementById("password").value;
+
+            let message =
+                document.getElementById("message");
+
+
+            if (userType === "" ||
+                username === "" ||
+                password === "") {
+
+                message.style.color = "red";
+                message.innerHTML =
+                    "Please fill all the fields.";
+
+                return;
+            }
+
+
+            message.style.color = "green";
+
+            message.innerHTML =
+                "Login successful!";
+
+            // Connect your backend here.
+            // Example:
+            // window.location.href = "dashboard.html";
+
+        });
+
+
+        function forgotPassword() {
+
+            alert(
+                "Please contact the college administrator to reset your password."
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
